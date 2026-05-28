@@ -1,0 +1,24 @@
+services:
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: scm-client
+    ports:
+      - "5173:8080"
+    volumes:
+      - ./client/src:/app/client/src
+      - ./client/public:/app/client/public
+      - ./client/index.html:/app/client/index.html
+      - ./package.json:/app/package.json
+      - ./vite.config.ts:/app/vite.config.ts
+      - ./tsconfig.app.json:/app/tsconfig.app.json
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./tailwind.config.ts:/app/tailwind.config.ts
+      - ./postcss.config.js:/app/postcss.config.js
+    environment:
+      - NODE_ENV=development
+      - CLIENT_BASE_PATH=
+      - CHOKIDAR_USEPOLLING=true
+      - SERVER_PORT=3000
+    command: sh -c "node /app/scripts/mock-backend.js & npm run dev:client -- --host 0.0.0.0"
